@@ -24,12 +24,18 @@ The default branch is `develop`. Changes go through a pull request; the `Test` c
 
 ## Checks
 
-Run both before opening a pull request; they are what CI runs:
+CI (`.github/workflows/main.yml`, the `Test` check) builds the repository and runs the whole test suite on every pull
+request:
 
 ```bash
 go build ./...
 ./bin/test.sh
 ```
+
+Do not run these yourself before pushing: open the pull request and let CI run them. Watch the result
+(`gh pr checks <number> --watch`), read the log of a failing check (`gh run view <run id> --log-failed`) and fix what
+it reports. While working on a change you may run the tests of the package you are touching, for example
+`go test ./codec/antelope/spring_v1/`.
 
 Go comes from the `go` directive in `go.mod`. No other tools are needed unless the protobuf definitions change.
 
